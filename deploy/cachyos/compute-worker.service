@@ -1,0 +1,17 @@
+[Unit]
+Description=remote-compute-mcp compute-worker daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/remote-compute/worker.env
+ExecStart=%h/.local/bin/compute-worker
+Restart=on-failure
+RestartSec=3
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+[Install]
+WantedBy=default.target
