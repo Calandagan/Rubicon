@@ -1,5 +1,5 @@
 param(
-    [string]$BinaryPath = (Join-Path $PSScriptRoot '..\..\bin\compute-worker.exe'),
+    [string]$BinaryPath = '',
     [string]$BindAddr = '0.0.0.0:8765',
     [string]$DataDir = 'D:\compute',
     [string]$AllowFromIP = '192.168.1.0/24',
@@ -7,6 +7,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+if (-not $BinaryPath) {
+    $BinaryPath = Join-Path $PSScriptRoot '..\..\bin\compute-worker.exe'
+}
 
 $resolvedBin = (Resolve-Path $BinaryPath).Path
 if (-not $Token) {

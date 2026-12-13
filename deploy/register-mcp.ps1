@@ -4,11 +4,18 @@ param(
     [string]$WorkerUrl = 'http://192.168.1.50:8765',
     [string]$WorkerMac = '',
     [string]$Broadcast = '255.255.255.255:9',
-    [string]$ConfigPath = (Join-Path $env:USERPROFILE '.gemini\config\mcp_config.json'),
-    [string]$BinaryPath = (Join-Path $PSScriptRoot '..\bin\remote-compute-mcp.exe')
+    [string]$ConfigPath = '',
+    [string]$BinaryPath = ''
 )
 
 $ErrorActionPreference = 'Stop'
+
+if (-not $ConfigPath) {
+    $ConfigPath = Join-Path $env:USERPROFILE '.gemini\config\mcp_config.json'
+}
+if (-not $BinaryPath) {
+    $BinaryPath = Join-Path $PSScriptRoot '..\bin\remote-compute-mcp.exe'
+}
 
 $resolvedBin = (Resolve-Path $BinaryPath).Path
 $cfgDir = Split-Path -Parent $ConfigPath
